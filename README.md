@@ -172,7 +172,7 @@ Here's a bug I recently reported to Apple Product Security against macOS 26.4 th
 ### What's an export Trie
 Earlier I mentioned `LC_DYLD_INFO_ONLY` and `LC_DYLD_CHAINED_FIXUPS`.  
 There's a related load command, `LC_DYLD_EXPORTS_TRIE`, that points (via `dataoff` / `datasize`) at a blob inside `__LINKEDIT` containing the dylib's exported symbols, encoded as a [Trie](https://en.wikipedia.org/wiki/Trie) (prefix tree) rather than a flat list.  
-Each node in the trie is a few bytes:
+Each node in the Trie is a few bytes:
 - A [ULEB128](https://en.wikipedia.org/wiki/LEB128) `terminal size` (0 if this node isn't itself a complete symbol, otherwise the size of the export info payload that follows).
 - The export info payload (flags, address, etc.) if the terminal size is non-zero.
 - A *child count* (in a single byte).
