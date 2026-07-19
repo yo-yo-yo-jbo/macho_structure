@@ -257,4 +257,4 @@ I intend to discuss more about how Objective-C code is compiled and how it affec
 
 Stay tuned!
 
-Jonathan Bar Or
+Jonathan Bar Or (https://jonathanbaror.com)
